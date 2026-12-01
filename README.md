@@ -2,7 +2,7 @@
 
 DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装入口），`packages/` 存放插件包，`icons/` 存放条目图标。第三方应用的原始出处与取样版本见 [UPSTREAMS.md](UPSTREAMS.md)（上架第三方条目须同步补表）。
 
-## 当前收录（58 个条目 = 环境 30 + 应用 28）
+## 当前收录（95 个条目 = 环境 41 + 应用 54）
 
 条目带 `category` 字段（2026-09-20 起）：`env`=环境（引擎/运行时，给壳子供能力，默认归类）；`app`=应用（面向完整使用场景：整合包、直播源包、服务包）。市场内按类别过滤，默认展示「环境」。
 
@@ -30,13 +30,11 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | MPV 播放内核 | `mpv` | 1.0.5 | import（apk 直装包可导入；platforms=android） | `packages/mpv-1.0.5.apk` |
 | MPV 播放内核（32 位设备） | `mpv-arm32` | 1.0.0 | import（platforms=android；abis=armeabi-v7a，独立版本线，minApp 1.1.10；无 DASH/bv2C） | `packages/mpv-arm32-1.0.0.apk` |
 | MPV 播放内核（Windows） | `mpv-win` | 1.0.0 | import（zip；platforms=win32，minApp 0.9.5） | `packages/mpv-win-1.0.0.zip` |
-
 | IJK 播放内核 | `ijk` | 1.1.0 | **apk**（桥接式必须系统安装；platforms=android；无缝换集需本体 1.2.2+，旧宿主自动降级） | `packages/ijk-1.1.0.apk` |
 | IJK 播放内核（32 位设备） | `ijk-arm32` | 1.1.0 | **apk**（系统安装；platforms=android；abis=armeabi-v7a，1.1.0 起与主线同版本，minApp 1.1.10；无 bv2C 软解） | `packages/ijk-arm32-1.1.0.apk` |
 | FFmpeg 软解 | `ffmpeg` | 1.0.2 | **apk**（系统安装；需本体 v0.6.2+；platforms=android） | `packages/ffmpeg-1.0.2.apk` |
 | ByteVC2 软解 | `bytevc2` | 1.0.1 | **apk**（系统安装；仅 arm64；platforms=android） | `packages/bytevc2-1.0.1.apk` |
 | QJS 爬虫引擎（dr2 + dr3 源） | `qjs` | 1.0.6 | import（platforms=android） | `packages/qjs-1.0.6.apk` |
-
 | QJS 爬虫引擎（32 位设备） | `qjs-arm32` | 1.0.0 | import（platforms=android；abis=armeabi-v7a，独立版本线，minApp 0.9.10） | `packages/qjs-arm32-1.0.0.apk` |
 | QJS 爬虫引擎（Windows） | `qjs-win` | 1.0.6 | import（zip；platforms=win32，minApp 0.9.5） | `packages/qjs-win-1.0.6.zip` |
 | JAR 爬虫引擎（TVBox jar 源） | `jar` | 1.2.0 | import（zip，dex+快速 so 载体；应用内一键直装免系统安装；内置 zxing/sardine/slf4j/quickjs P1 依赖，支持本地 jar 源包/加固 CAT/wexguard jar；全 ABI（`abis: []`，quickjs so 四 ABI 全带）；minApp 1.1.6；1.2.0 起 plugin.json 携 format:2 双字段块，旧宿主兼容） | `packages/jar-1.2.0.zip` |
@@ -46,6 +44,17 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | AI 助手界面 | `agent` | 1.1.0 | import（platforms=android） | `packages/agent-1.1.0.apk` |
 | 验证码识别服务 | `captcha-bypass` | 1.1.2 | import（zip；binary 运行时服务；platforms=android，abis=arm64-v8a，minApp 1.0.6）**大体积走 GitHub Release 分发** | `captcha-bypass-1.1.2.zip`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-1.1.2/captcha-bypass-1.1.2.zip)） |
 | 验证码识别服务（Windows） | `captcha-bypass-win` | 1.1.2 | import（zip；binary 运行时服务；platforms=win32，minApp 0.9.4）**大体积走 GitHub Release 分发** | `captcha-bypass-win-1.1.2.zip`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-win-1.1.2/captcha-bypass-win-1.1.2.zip)） |
+| 多聚听书 | `duoju-ting` | 1.9.3 | import（zip；platforms=android）：多聚听书后端服务 | `packages/duoju-ting.zip` |
+| 蓝莓短剧 | `lanmei-lite` | 1.0.18 | import（zip；platforms=android）：蓝莓短剧站点适配插件,需口令 | `packages/lanmei-lite-1.0.18.zip` |
+| T4 资源包（tvbox-t4-api） | `tvbox-t4-api` | 2026.10.16 | source（zip；platforms=android）：t4server 的 Python 资源包 —— 只下载不运行。整包释放到 sdcard/dsplayer/tvbox-t4-api/，由 … | `packages/tvbox-t4-api.zip` |
+| 多聚网盘 | `duojupan` | 1.6.1 | import（zip；platforms=android）：多聚网盘后台：夸克/UC/百度网盘登录管理与分享播放，豆瓣分类与盘搜聚合 API，供盘搜规则调用。安卓端。 | `packages/duojupan-1.6.1.zip` |
+| 源安全检测规则包（优化版 2026-10-17.3） | `risk-rules` | 2026.10.17.3 | source（zip；platforms=android）：DsPlayer 源安全检测用的 risk_rules 优化版（rules 124 / heuristics 19 / counters 6… | `packages/risk_rules.zip` |
+| 多聚短剧·绿色版 | `duoju-lite-green` | 1.4.60 | import（zip；platforms=android）：多聚短剧精简版。 | `packages/duoju-lite-green.zip` |
+| 多聚网盘 Windows版 | `duojupan-win` | 1.6.1 | import（zip；platforms=win32）：多聚网盘后台 Windows 端：夸克/UC/百度网盘登录管理与分享播放，豆瓣分类与盘搜聚合 API，供盘搜规则调用。 | `packages/duojupan-win-1.6.1.zip` |
+| PHP 运行时（32 位设备） | `php-arm32` | 1.3.2 | import（zip；platforms=android；abis=armeabi-v7a）：PHP 7.3.22 运行时（armeabi-v7a / ARMv7，NDK r16b 构建，动态链接 bionic: libc/libm/… | `packages/php-1.3.2-arm32.zip` |
+| TG短剧库 | `tgdrama` | 1.48.2 | import（zip；platforms=android）：Telegram 短剧媒体库：自动采集、多清晰度、CDN 分发播放、边播边落盘、限流倒计时恢复。安卓端后台服务。 | `packages/tgdrama-1.48.2.zip` |
+| 文明中国 | `chinaciv` | 1.1.0 | import（zip；platforms=android）：文明中国：Canvas 六边形互动地图，344 面城市旗帜，地形、铁路、港口、机场、资源与奇观都画在上面；点城市看人口、GDP、三产，顶栏搜… | `packages/chinaciv-1.1.0.zip` |
+| 老黄历 | `huangli` | 1.3.7 | import（zip；platforms=android）：老黄历·汉字时钟：汉字时钟首页、今日宜忌/值神/冲煞/四柱八字、二十四节气与七十二候、月历与择吉，全部本地推算、无外部请求。安卓端后台服务。 | `packages/huangli-1.3.7.zip` |
 
 ### 应用（app）
 
@@ -79,6 +88,32 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | Lemuroid 全平台模拟器 | `lemuroid` | 1.17.0 | **apk**（系统安装；Libretro 全能模拟器前端，FC/SFC/GBA/NDS/PSP/PS1 等数十平台，自带 Android TV 形态，上游 Swordfish90/Lemuroid GPL-3.0 允许再分发；platforms=android，abis=全四 ABI） | `packages/lemuroid-1.17.0.apk` |
 | NES 经典游戏合集 | `nes-games` | 1.0.0 | **source**（资源包；source.json target=dsplayer，安装即落 /sdcard/dsplayer/game/nes/，285 款去重 ROM 按类型 11 目录，配 FCEmu/NES.emu/Lemuroid 游玩，需本体 ≥0.9.7；素材网络收集存档版权归原作者；platforms=android+win32） | `packages/nes-games-1.0.0.zip` |
 | J2ME 经典游戏合集 | `j2me-games` | 1.0.0 | **source**（资源包；source.json target=dsplayer，安装即落 /sdcard/dsplayer/game/j2me/，18 款经典诺基亚时代游戏，配 J2ME Loader/JL-Mod 游玩，已剔非游戏工具、乱码名按 manifest 修复，需本体 ≥0.9.7；素材网络收集存档版权归原作者；platforms=android+win32） | `packages/j2me-games-1.0.0.zip` |
+| MusicK音乐 | `musick-api` | 1.0.0 | server（zip；platforms=android+win32）：本地音乐聚合服务端 v1.0.0（music_api-main：聚合酷我/酷狗/QQ/网易云/咪咕/汽水六源的榜单、歌单、搜索、歌词。 | `packages/music_api-main.zip` |
+| MusicK音乐配套源 | `musick-source` | 1.2.1 | source（zip；platforms=android+win32）：MusicK音乐后台配套源:六平台分类(排行榜/歌单)、六源并发聚合搜索、随机歌单推荐、播放带歌词、多线路自动换源。需先安装「MusicK音… | `packages/musick-source.zip` |
+| DsPlayer 本体 | `dsplayer` | 1.2.7 | apk（安卓本体安装包；platforms=android；abis=arm64-v8a；市场内一站式装本体） | `apk/DsPlayer-1.2.7-b127-arm64.apk` |
+| DsPlayer 本体（32 位） | `dsplayer-arm32` | 1.2.7 | apk（安卓本体 32 位包；platforms=android；abis=armeabi-v7a，独立版本线） | `apk/DsPlayer-1.2.7-b127-arm32.apk` |
+| DsPlayer 本体（Windows） | `dsplayer-win` | 1.2.4 | apk（Windows 本体免安装压缩包；platforms=win32） | `apk/DsPlayer-1.2.4-b124-windows-x64.7z` |
+| DsPlayer 本体（Windows 安装包） | `dsplayer-win-setup` | 1.2.7 | apk（Windows 本体安装程序；platforms=win32） | `apk/DsPlayer-1.2.7-windows-x64-setup.exe` |
+| 短剧库精简后台 | `juku-lite` | 1.4.51 | import（zip；platforms=android）：短剧库后端服务（juku-lite）。 | `packages/duoju-lite.zip` |
+| 多聚漫画后台 | `duoju-manhua` | 2.4.3 | import（zip；platforms=android）：多聚漫画聚合源后端服务。 | `packages/duoju-manhua.zip` |
+| 真果·鉴 | `guo-server` | 0.1.7 | import（zip；platforms=android）：真果·鉴服务化：把真果·鉴 Go 核心包成本机 HTTP 服务，20 个果子（黄果系 8 + 短剧系 12）浏览/分类/搜索/详情/取流。G… | `packages/guo-server-plugin-0.1.7.zip` |
+| 剧库 | `juku-sanfang` | 1.4.55 | import（zip；platforms=android）：剧库后端服务（juku-sanfang）。 | `packages/juku.zip` |
+| t4server | `t4server` | 0.4.11 | import（zip；platforms=android）：TVBox type:4 源执行服务（内置 Python rootfs，JS 侧源可搜可播）。 | `https://github.com/yydfys/dsplayer-market/releases/download/t4server-0.4.11/t4server-0.4.11.zip` |
+| Termux 终端 | `termux` | 1.0.0 | import（zip；platforms=android）：Termux 终端环境 —— 基于 proot + ttyd 的 Web 终端，可执行 apt/pkg 等命令。启动后访问 http://1… | `packages/termux-1.0.0.zip` |
+| 炫彩主页web源 | `my-home` | 1.0.15 | source（zip；platforms=android+win32）：稻壳适配多风格炫彩主页,安装后web源选ui即可,ui来自LZ | `packages/my-home-1.0.15.zip` |
+| 多聚短剧配套源 | `djduanju` | 0.0.2 | source（zip；platforms=android+win32）：多聚短剧配套源。 | `packages/djduanju.zip` |
+| 多聚听书配套源 | `duoju-ting-source` | 1.9.1 | source（zip；platforms=android+win32）：多聚听书 ds 规则 | `packages/duoju-ting-source.zip` |
+| 豆瓣盘搜 | `douban-pansou` | 1.1.1 | source（zip；platforms=android+win32）：多聚网盘配套源，豆瓣影视聚合盘搜规则：豆瓣分类/搜索聚合夸克/UC/百度网盘资源，封面与详细资料推送到原生播放页。需先安装「多聚网盘」。 | `packages/douban-pansou-1.1.1.zip` |
+| PanSou 网盘搜索 | `pansou` | 2.1.2 | import（zip；platforms=android；abis=arm64-v8a）：高性能网盘资源搜索 API 服务（Go 单文件二进制，runtime=binary 由宿主拉起）：内置 Vue Web 前端，默认监听 0.… | `packages/pansou-2.1.2.zip` |
+| Songloft 音乐服务器 | `songloft` | 2.13.2 | import（zip；platforms=android；abis=arm64-v8a）：Songloft 自托管音乐服务器（Go 单文件二进制，runtime=binary 由宿主拉起）：内置 Lynx Web 管理界面，默认监… | `packages/songloft-2.13.2.zip` |
+| 通用安装器 Universal Installer | `universalinstaller-tv` | 1.9.4 | apk（apk；platforms=android；abis=不限）：电视端 APK 安装器（Universal Installer 1.9.4）下载条目：本条仅作为该 apk 的下载入口，市场里任何设备（含 … | `packages/universalinstaller-tv-1.9.4.apk` |
+| TG短剧库配套源 | `tgdrama-source` | 1.0.0 | source（zip；platforms=android+win32）：TG短剧库 Web 规则源：Telegram 短剧媒体库播放界面。需先安装「TG短剧库」后台服务。 | `packages/tgdrama-source.zip` |
+| 多聚聚合-node版 | `djnode` | 1.0.0 | server（zip；platforms=android+win32）：多聚聚合 Node.js 版（duoju-super-node）：短剧/漫画/音乐/听书聚合服务，默认端口 5689。 | `packages/djnode-1.0.0.zip` |
+| 阅读图书馆·Node | `legado-server-node` | 1.5.0 | server（zip；platforms=android+win32）：Legado（开源阅读）服务端 Node 移植版（Fastify + SQLite）：Web 书架、本地书 TXT/EPUB 导入、封面直出… | `packages/legado-server-node-1.5.0.zip` |
+| 阅读源·Node聚合 | `legado-node` | 3.0.0 | server（zip；platforms=android+win32）：3101 个乐读书源聚合成一套 T3/T4 接口，规则引擎带 JS 运行时 + XPath + JSONPath（js:/@js、java.… | `packages/legado-node-3.0.0.zip` |
+| 阅读源·Node聚合配套源 | `legado-node-source` | 1.1.0 | source（zip；platforms=android+win32）：配合「阅读源·Node聚合」服务使用的 py 书源（hipy 引擎）：一个源看全部乐读书源，分类=书源、书=条目、正文按 novel:// … | `packages/legado-node-source-1.1.0.zip` |
+| 书架 · 图书馆 | `legado-shelf-library` | 1.2.3 | server（zip；platforms=android+win32）：只有书架与 Z-Library 图书馆，电子书由服务端直接下载落盘并入库。 | `packages/legado-shelf-library-1.2.3.zip` |
+| iPTV 直播源管理 | `iptv-service` | 5.3.0 | server（服务包；runtime=node；端口固定 1905、开机自启；platforms=android+win32；需先装 nodejs 运行时。管理台 `/admin`，订阅 `http://127.0.0.1:1905/interface.m3u`，节目单 `playback.xml`；数据写 `server/node/iptv-data` 覆盖升级不丢；首轮抓取 1~2 分钟才出订阅） | `packages/iptv-service-5.3.0.zip` |
 
 ### 引擎类条目版本要点
 
