@@ -2,7 +2,7 @@
   "name": "DsPlayer 综合插件市场",
   "desc": "dsplayer 插件市场（上游两条线合并镜像 · 只增不删 · 上游删包也能装）",
   "logo": "icons/market.png",
-  "updatedAt": "2026-12-01T12:17:44Z",
+  "updatedAt": "2026-12-01T13:12:23Z",
   "plugins": [
     {
       "id": "musick-api",
@@ -561,14 +561,14 @@
       "type": "apk",
       "category": "app",
       "pkg": "idm.internet.download.manager.plus",
-      "size": 56815021,
-      "url": "https://github.com/hjdhnx/dsplayer-plugin/releases/download/idmplus-18.2/idmplus-18.2-CN.apk",
+      "size": 33144379,
+      "url": "https://github.com/yydfys/dsplayer-market/releases/download/mirror-hjdhnx-20261201/idmplus-18.2-CN.apk",
       "icon": "icons/idmplus.png",
       "tags": [
         "下载",
         "应用"
       ],
-      "md5": "eaa6a2e119ffb38acb4ff44e4e92247e",
+      "md5": "ada9a9afaa1504b6fed8efdfc929738a",
       "changelog": "首录：IDM+ 18.2（versionCode 30249）CN 汉化版。包体 54MB，超出 packages/ 常规体量，首个走 GitHub Release 分发的条目（绝对 URL 直链，客户端 GitHub 加速代理兼容已验证）。",
       "platforms": [
         "android"
@@ -1420,7 +1420,7 @@
       "category": "app",
       "pkg": "com.dsplayer.vm",
       "size": 131348314,
-      "url": "https://github.com/hjdhnx/dsplayer-plugin/releases/download/docker-vm-1.1.1/docker-vm-1.1.1.apk",
+      "url": "https://github.com/yydfys/dsplayer-market/releases/download/mirror-hjdhnx-20261201/docker-vm-1.1.1.apk",
       "icon": "icons/docker-vm.png",
       "tags": [
         "虚拟机",
@@ -1444,7 +1444,7 @@
       "type": "import",
       "category": "env",
       "size": 165187149,
-      "url": "https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-1.1.2/captcha-bypass-1.1.2.zip",
+      "url": "https://github.com/yydfys/dsplayer-market/releases/download/mirror-hjdhnx-20261201/captcha-bypass-1.1.2.zip",
       "icon": "icons/captcha-bypass.png",
       "tags": [
         "OCR",
@@ -1469,7 +1469,7 @@
       "type": "import",
       "category": "env",
       "size": 164825119,
-      "url": "https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-win-1.1.2/captcha-bypass-win-1.1.2.zip",
+      "url": "https://github.com/yydfys/dsplayer-market/releases/download/mirror-hjdhnx-20261201/captcha-bypass-win-1.1.2.zip",
       "icon": "icons/captcha-bypass.png",
       "tags": [
         "OCR",
