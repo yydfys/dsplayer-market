@@ -2,7 +2,7 @@
   "name": "DsPlayer 综合插件市场",
   "desc": "dsplayer 插件市场（上游两条线合并镜像 · 只增不删 · 上游删包也能装）",
   "logo": "icons/market.png",
-  "updatedAt": "2026-12-04T10:30:00+08:00",
+  "updatedAt": "2026-12-04T12:00:00+08:00",
   "plugins": [
     {
       "id": "musick-api",
@@ -485,7 +485,8 @@
       "icon": "icons/lxmusic.png",
       "platforms": [
         "android",
-        "win32"
+        "win32",
+        "ios"
       ]
     },
     {
@@ -507,7 +508,8 @@
       "icon": "icons/danmu.png",
       "platforms": [
         "android",
-        "win32"
+        "win32",
+        "ios"
       ]
     },
     {
@@ -770,7 +772,8 @@
       ],
       "icon": "icons/epg-tool.png",
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ],
       "minApp": "0.9.11"
     },
@@ -1711,7 +1714,8 @@
       "icon": "icons/ra-tts.png",
       "platforms": [
         "android",
-        "win32"
+        "win32",
+        "ios"
       ]
     },
     {
@@ -2144,7 +2148,8 @@
       "icon": "icons/iptv2.png",
       "platforms": [
         "android",
-        "win32"
+        "win32",
+        "ios"
       ]
     }
   ]
