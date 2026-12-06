@@ -2,7 +2,7 @@
   "name": "DsPlayer 综合插件市场",
   "desc": "dsplayer 插件市场（上游两条线合并镜像 · 只增不删 · 上游删包也能装）",
   "logo": "icons/market.png",
-  "updatedAt": "2026-12-06T18:00:00+08:00",
+  "updatedAt": "2026-12-06T13:35:17Z",
   "plugins": [
     {
       "id": "musick-api",
@@ -900,21 +900,21 @@
       "name": "DsPlayer 本体（Windows 安装包）",
       "author": "DsPlayer",
       "desc": "影视聚合壳本体（Windows）安装包版：下载 exe 双击装到系统（自动关联文件、创建开始菜单与桌面快捷方式、可从「应用和功能」卸载）。与 id dsplayer-win（Windows 7z 绿色包，解压即用、免安装）二选一即可，互不冲突，本条目永远只指向最新版。",
-      "version": "1.2.7",
+      "version": "1.3.3",
       "type": "apk",
       "category": "app",
-      "size": 29632034,
-      "url": "apk/DsPlayer-1.2.7-windows-x64-setup.exe",
+      "size": 29756319,
+      "url": "apk/DsPlayer-1.3.3-windows-x64-setup.exe",
       "icon": "icons/dsplayer.png",
       "tags": [
         "本体",
         "应用"
       ],
-      "md5": "6ec5f65cb11970f9dedba7951f89af44",
+      "md5": "246739d0377b47bb1e188aa8c96d554b",
       "platforms": [
         "win32"
       ],
-      "changelog": "自动上架：DsPlayer 本体（Windows 安装包） 1.2.7（2026-11-30 19:46）。"
+      "changelog": "自动上架：DsPlayer 本体（Windows 安装包） 1.3.3（2026-12-06 21:35）。"
     },
     {
       "id": "juku-lite",
