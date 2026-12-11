@@ -1,0 +1,30 @@
+# 第三方资产溯源表（UPSTREAMS）
+
+> 登记市场内收录的第三方应用/资产的原始出处、取样版本与取舍理由、完整性校验值与收录性质。
+> **新上架第三方条目时必须同步在此补一行**（由来可追溯的唯一权威记录，market.json 的 changelog 只存摘要）。
+
+## 模拟器家族（2026-11-29 首批收录）
+
+| id | 上游 | 取样版本 | 完整性校验 | 许可/收录性质 |
+|---|---|---|---|---|
+| `j2me-loader` | [nikita36078/J2ME-Loader](https://github.com/nikita36078/J2ME-Loader) | 1.9.0（2026-11-27 stable release，当时最新） | sha256 `32f0cf81…c85c96`（与上游 Release digest 一致） | Apache-2.0，明确允许再分发 |
+| `jl-mod` | [woesss/JL-Mod](https://github.com/woesss/JL-Mod)（J2ME Loader 活跃增强 fork，M3G 3D 支持） | **continuous 滚动线 2026-04-11 构建** `0.87.1-260411-f723a19`（versionCode 48，universal 包）；刻意不取 2024-07 的 stable 0.87.1——该 fork 活跃主线在 continuous，比 stable 新 9 个月 | sha256 `160f8f77…f09cc5`（与上游 Release digest 一致） | Apache-2.0，明确允许再分发；包名 `ru.woesss.j2meloader` 与原版不同、双开共存 |
+| `nostalgia-nes` | [huzongyao/NostalgiaLite](https://github.com/huzongyao/NostalgiaLite) | v1.5.1（2026-05-13 stable release）的 `appnes` 资产 | sha256 `c6d54843…b11eae`（与上游 Release digest 一致） | 仓库开源可读但**未声明 LICENSE**——存档分发、版权归上游，条目已注明；同 release 尚有 appgbc/appgg 未收录 |
+| `nesemu-cn` | **无上游（本地孤品）**：来源百度网盘 `nesemu汉化版最新版1.5.56中文版.apk`，汉化作者佚名、源头已失传 | 1.5.56（versionCode 16010556） | md5 `0f8f8eae…c2a557`（本地文件入库，无上游可对账，md5 即锚点） | 原作 Robert Broglia / plusalpha 的**商业软件汉化修改版**（Imagine 引擎）——存档收录、版权归原作、个人学习用途，条目已如实标注；性质与已下架的 `mtmanager` 同类，如需停分发加 `delisted: true`（包保留仓内） |
+| `lemuroid` | [Swordfish90/Lemuroid](https://github.com/Swordfish90/Lemuroid)（Libretro 全平台模拟器前端，4568 星，自带 Android TV 形态） | 1.17.0（2026-04-21 stable release，当时最新）的 free-dynamic 官方资产 | sha256 `d44cfa0c…d88e51`（与上游 Release digest 一致） | GPL-3.0，允许再分发（源码可得性由上游仓库链接满足）；与 DsPlayer 本体零代码耦合（type=apk 系统安装），无许可传染 |
+| `nes-games` | **无上游（自组资源包）**：素材 = 用户网盘收集的 `fcgame.zip`（170合一合集，204 文件）+ `rom-nes.7z`（分类 ROM 库，263 文件）；自组装 | 1.0.0：两包合并 → 内容级 md5 去重（433→285）→ 剔 .sav/.ss* 存档垃圾 → 按类型 11 目录（角色94/智力64/桌面30/射击28/其它15/合集24/动作10/格斗8/竞速8/冒险3/音乐1） | md5 `cdee00d0…7ce3a34`（自组包，入库时锁定） | 游戏文件（ROM）版权归各游戏厂商——网络收集存档性质，条目已注明；形态 = source 资源包（source.json target=dsplayer），安装落 /sdcard/dsplayer/game/nes/，可经「导入管理」反向清理 |
+| `j2me-games` | **无上游（自组资源包）**：素材 = 用户收集的 `j2megame.zip`（22 jar，来源线索 = 包内下载站说明 `j2mecloud.ddns.net:3092`，站点已不可考）；自组装 | 1.0.0：剔非游戏工具（UC/欧朋浏览器、Anyview 阅读器、Nescube 模拟器）与下载站 txt → md5 去重无重复 → 乱码名按 MANIFEST.MF 修复（PPKDCDCB_N73→跑跑卡丁车、dxctwjs_w958c→地下城勇士之天帷巨兽）→ 18 款平铺一层 | md5 `b2458d28…f475ca`（自组包，入库时锁定） | 游戏文件（JAR）版权归各游戏厂商——网络收集存档性质，条目已注明；形态 = source 资源包（source.json target=dsplayer），安装落 /sdcard/dsplayer/game/j2me/，配 J2ME Loader / JL-Mod 游玩 |
+
+## 服务与资源包（2026-12-02 起）
+
+| id | 上游 | 取样版本 | 完整性校验 | 许可/收录性质 |
+|---|---|---|---|---|
+| `iptv-service` | [akiralereal/iptv](https://github.com/akiralereal/iptv)（自托管 IPTV 直播源聚合分发，80 个抓取模块） | **5.4.1**（上游 tag `v5.4.1` 源码直出；1.0.0 曾以用户提供的 5.3.0 第三方精简包为基线，1.1.0 起改为上游源码构建） | md5 `b25ef399…bf03`（本包入库时锁定；上游 GPL-3.0 源码即许可锚点） | **GPL-3.0-only**：随包 `LICENSE` 全文 + `SOURCE-NOTICE.txt`（修改点逐条列明：esbuild 单文件 bundle、import.meta.url 资源重定向、puppeteer 静态 import→运行时懒加载、**裁掉上游三条运营教程短片（assets/ 4.8MB，SYSTEM_CHANNELS 置空+txt 空态短路，订阅不留公告分组与 /assets/ 死链）**、dsp-start 数据外置、图片 256 色重压、**首轮抓取窗口 ENOENT→503 友好提示**、裁 scripts/Resources/logo-remote；**业务逻辑零改动**）；`server` 形态独立进程执行，与本体无代码链接；源码可得性由上游仓库 + 主仓 `tools/iptv_pack/`（补丁与打包脚本留档）满足 |
+
+| `lx-sync` | [XCQ0607/lxserver](https://github.com/XCQ0607/lxserver)（洛雪音乐同步服务端，上游 lyswhut/lx-music-sync-server） | **v2.2.1**（Release 资产 `lx-music-sync-server-v2.2.1-server.zip` 42.6MB；1.0.0/2.1.2 曾用旧 release 直装） | md5 `5c9c921c…61acf`（本包入库时锁定） | **Apache-2.0**：随包 `SOURCE-NOTICE.txt` 列明修改点（esbuild 单文件 bundle、入口改指 bundle、music-tag-native/sharp 原生能力换占位、裁 public/music/bin 的 23MB fpcalc、数据目录外置 DATA_PATH）；同步协议/用户体系/Web 前端逻辑零改动；构建脚本见主仓 `.agents/skills/node-service-bundler/` |
+
+## 维护约定
+
+- **版本取舍原则**：上游活跃线优先——stable 线已停更时取 continuous/nightly 滚动线的最新构建（JL-Mod 实例），仓内留存的是**固定快照**（md5/sha256 锁定）；上游滚动 tag 更新后本仓文件不自动跟，追新版需重新拉取入库并更新本表。
+- **收录性质分级**：① 明确开源许可（Apache-2.0 等）→ 常规分发；② 开源无 LICENSE 声明 → 存档分发＋注明版权归上游；③ 专有软件修改版/孤品 → 存档＋明确标注版权归原作＋个人用途限定（并保留随时 delisted 的选项）。
+- 完整性校验值一律以本表 + `market.json` md5 字段双记录为准。
