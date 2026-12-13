@@ -26,44 +26,53 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: union
+          ref: main
           fetch-depth: 1
 
-      - name: 合并各线上游 fork
+      - name: 合并并推送（主分支前移时最多尝试三次）
+        shell: bash
         env:
           UNION_DIR: ${{ github.workspace }}/union
-          SRC_ROOT: ${{ runner.temp }}/union-src
           REASON: ${{ github.event.inputs.reason }}
         run: |
           set -euo pipefail
-          mkdir -p "$SRC_ROOT"
-          python3 "$UNION_DIR/tools/union_sync.py" \
-            --union "$UNION_DIR" \
-            --src "$SRC_ROOT" \
-            --config "$UNION_DIR/tools/sources.json" \
-            --reason "${REASON:-union-sync}" | tee "${RUNNER_TEMP}/union_sync.out"
-          {
-            echo "### 综合仓合并结果"
-            echo '```'
-            cat "${RUNNER_TEMP}/union_sync.out"
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: 提交并推送
-        env:
-          REASON: ${{ github.event.inputs.reason }}
-        run: |
-          set -euo pipefail
-          cd union
-          git config user.name  fork-sync
+          export LC_ALL=C
+          cd "$UNION_DIR"
+          git config user.name fork-sync
           git config user.email fork-sync@local
-          git add -A
-          # 保险：工作流文件永远不进提交。推送 .github/workflows/* 需要 workflows
-          # 权限，内置 token 没有 —— 一旦源仓的 CI 文件被镜像进来，整次 push 会被拒。
-          git reset -q -- .github 2>/dev/null || true
-          if git diff --cached --quiet; then
-            echo "✅ 无变化，跳过提交"
-            exit 0
-          fi
-          git commit -q -m "sync: 合并上游插件（${REASON:-union-sync}）"
-          git push origin HEAD:main
-          echo "✅ 已推送到 main"
+          for attempt in 1 2 3; do
+            git fetch --quiet --no-tags --depth=1 origin refs/heads/main
+            base=$(git rev-parse FETCH_HEAD)
+            round=$(mktemp -d "$RUNNER_TEMP/union-retry.XXXXXXXX")
+            tree="$round/repo"
+            git worktree add --quiet --detach "$tree" "$base"
+            mkdir -p "$round/src"
+            echo "### 综合仓合并 $attempt/3 · ${base:0:12}" >> "$GITHUB_STEP_SUMMARY"
+            python3 "$tree/tools/union_sync.py" --union "$tree" --src "$round/src" \
+              --config "$tree/tools/sources.json" --reason "${REASON:-union-sync}" | tee "$round/result"
+            { echo '```'; cat "$round/result"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            git -C "$tree" add -A -- . ':(exclude).github' ':(exclude)tools/union_sync.py' ':(exclude)tools/sources.json'
+            if git -C "$tree" diff --cached --quiet; then
+              echo '无变化，跳过提交'
+              exit 0
+            fi
+            git -C "$tree" commit -q -m "sync: 合并上游插件（${REASON:-union-sync}）"
+            if git -C "$tree" push --porcelain origin HEAD:refs/heads/main >"$round/push.log" 2>&1; then
+              echo "已推送到 main（第 $attempt 次）"
+              exit 0
+            fi
+            cat "$round/push.log" >&2
+            if ! grep -Eq '\[rejected\].*(fetch first|non-fast-forward)|cannot lock ref .*is at .*expected|\[remote rejected\].*failed to update ref' "$round/push.log"; then
+              exit 1
+            fi
+            latest=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+            if [ "$latest" = "$(git -C "$tree" rev-parse HEAD)" ]; then exit 0; fi
+            if [ -z "$latest" ] || [ "$latest" = "$base" ] || [ "$attempt" = 3 ]; then
+              echo '::error::无法安全推送，已停止' >&2
+              exit 1
+            fi
+            echo "main 已前移至 ${latest:0:12}，重新合并"
+            git worktree remove "$tree"
+            sleep $((attempt * 2))
+          done
+          exit 1

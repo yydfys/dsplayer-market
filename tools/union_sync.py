@@ -83,6 +83,76 @@ def load_doc(path):
     return data if isinstance(data, dict) else None
 
 
+# HGDG 是已发布的安装标识。只给 JMW 这一个插件设置别名。
+_APP_IDS = frozenset(("dsplayer", "dsplayer-arm32", "dsplayer-win", "dsplayer-win-setup"))
+
+
+def _hongguo(row, repo=None):
+    if not isinstance(row, dict):
+        return row
+    if (row.get("id") == "hgdj" and row.get("name") == "红果短剧"
+            and repo in (None, "yydfys/dsplayer-plugin-jmw")):
+        return dict(row, id="HGDG")
+    return row
+
+
+def _prefer_hongguo(old, new):
+    import re
+    def version(row):
+        s = str(row.get("version", "")).lstrip("vV")
+        if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)*", s):
+            raise ValueError("红果短剧版本无法比较，请核对索引")
+        nums = [int(x) for x in s.split(".")]
+        while nums and nums[-1] == 0:
+            nums.pop()
+        return tuple(nums)
+    if any(x.get("name") != "红果短剧" for x in (old, new)):
+        raise ValueError("HGDG 标识冲突")
+    a, b = version(old), version(new)
+    if a == b:
+        if not old.get("md5") or old["md5"].lower() != str(new.get("md5", "")).lower():
+            raise ValueError("红果短剧同版本校验值不同，请人工核对")
+        return old
+    return new if b > a else old
+
+
+def _normalize_base(rows):
+    out, pos, canonical = [], None, False
+    for raw in rows:
+        row = _hongguo(raw)
+        if not isinstance(row, dict) or row.get("id") != "HGDG":
+            out.append(row)
+            continue
+        native = raw["id"] == "HGDG"
+        if pos is None:
+            pos, canonical = len(out), native
+            out.append(row)
+        else:
+            prior = out[pos]
+            out[pos] = (_prefer_hongguo(row, prior) if native and not canonical
+                        else _prefer_hongguo(prior, row))
+            if out[pos] is row:
+                canonical = native
+    return out
+
+
+def _check_hongguo(root, rows):
+    import hashlib
+    for row in rows:
+        if not isinstance(row, dict) or row.get("id") != "HGDG":
+            continue
+        rel = row.get("url", "")
+        if not rel.startswith("packages/") or ".." in rel.split("/"):
+            raise ValueError("红果短剧下载路径异常")
+        path = os.path.join(root, rel)
+        digest = hashlib.md5()
+        with open(path, "rb") as package:
+            for chunk in iter(lambda: package.read(1048576), b""):
+                digest.update(chunk)
+        if digest.hexdigest() != str(row.get("md5", "")).lower() or os.path.getsize(path) != int(row["size"]):
+            raise ValueError("红果短剧文件与索引不一致，停止推送")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--union", required=True, help="综合仓工作副本目录")
@@ -104,7 +174,8 @@ def main():
     today = time.strftime("%Y%m%d")
 
     base_doc = load_doc(os.path.join(union, "market.json")) or {}
-    base = base_doc.get("plugins") or []
+    base = _normalize_base(base_doc.get("plugins") or [])
+    owned_apks = {e.get("url") for e in base if isinstance(e, dict) and e.get("id") in _APP_IDS}
     stamps = [base_doc.get("updatedAt") or ""]
     logo = base_doc.get("logo") or None
 
@@ -128,7 +199,7 @@ def main():
         nfile = 0
         safe = label.replace("/", "_")
         for rel, full in walk_files(src):
-            if rel == "market.json":
+            if rel == "market.json" or rel in owned_apks:
                 continue
             dest = os.path.join(union, rel)
             if not os.path.exists(dest):
@@ -159,8 +230,13 @@ def main():
             for e in inc:
                 if not isinstance(e, dict) or not e.get("id"):
                     continue
+                e = _hongguo(e, repo)
                 pid = e["id"]
                 if pid in index:
+                    if pid in _APP_IDS:  # 本体由独立发布器维护
+                        continue
+                    if pid == "HGDG":
+                        e = _prefer_hongguo(base[index[pid]], e)
                     base[index[pid]] = e
                     nupd += 1
                 else:
@@ -186,6 +262,7 @@ def main():
         "updatedAt": updated,
         "plugins": base,
     }
+    _check_hongguo(union, base)
     tmp = os.path.join(union, ".market.json.tmp")
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
