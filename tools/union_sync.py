@@ -149,8 +149,19 @@ def _check_hongguo(root, rows):
         with open(path, "rb") as package:
             for chunk in iter(lambda: package.read(1048576), b""):
                 digest.update(chunk)
-        if digest.hexdigest() != str(row.get("md5", "")).lower() or os.path.getsize(path) != int(row["size"]):
-            raise ValueError("红果短剧文件与索引不一致，停止推送")
+        if digest.hexdigest() != str(row.get("md5", "")).lower():
+            raise ValueError("红果短剧文件 MD5 与索引不一致，停止推送")
+        import zipfile
+        with zipfile.ZipFile(path) as package:
+            if package.testzip():
+                raise ValueError("红果短剧 ZIP 校验失败，停止推送")
+            meta = json.loads(package.read("plugin.json"))
+            if str(meta.get("version")) != str(row.get("version")):
+                raise ValueError("红果短剧包内版本与索引不一致，停止推送")
+        actual = os.path.getsize(path)
+        if actual != int(row["size"]):
+            log("红果短剧 MD5/ZIP/版本通过，修正索引大小 %s → %s" % (row["size"], actual))
+            row["size"] = actual
 
 
 def main():
@@ -201,6 +212,8 @@ def main():
         for rel, full in walk_files(src):
             if rel == "market.json" or rel in owned_apks:
                 continue
+            if repo == "yydfys/dsplayer-plugin-jmw" and rel == "packages/hgdj.zip":
+                rel = "packages/红果短剧-插件.zip"
             dest = os.path.join(union, rel)
             if not os.path.exists(dest):
                 os.makedirs(os.path.dirname(dest) or union, exist_ok=True)
@@ -231,6 +244,8 @@ def main():
                 if not isinstance(e, dict) or not e.get("id"):
                     continue
                 e = _hongguo(e, repo)
+                if repo == "yydfys/dsplayer-plugin-jmw" and e.get("id") == "HGDG":
+                    e = dict(e, url="packages/红果短剧-插件.zip")
                 pid = e["id"]
                 if pid in index:
                     if pid in _APP_IDS:  # 本体由独立发布器维护
