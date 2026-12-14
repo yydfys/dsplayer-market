@@ -2,7 +2,7 @@
   "name": "DsPlayer 综合插件市场",
   "desc": "dsplayer 插件市场（上游两条线合并镜像 · 只增不删 · 上游删包也能装）",
   "logo": "icons/market.png",
-  "updatedAt": "2026-12-13T08:40:50Z",
+  "updatedAt": "2026-12-14T15:06:09Z",
   "plugins": [
     {
       "id": "musick-api",
@@ -2254,6 +2254,27 @@
       "changelog": "优化播放速率，添加系列剧列表",
       "md5": "28ce7e0eedc8dda72ee74d2ae048b5fe",
       "category": "env",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "番茄阅读听书",
+      "name": "番茄阅读听书",
+      "author": "jmwpower",
+      "desc": "DS 二进制插件：番茄阅读听书，免登录。默认端口 2611，将web://http://127.0.0.1:2611/设置为WEB源即可。前端选章后推壳子阅读/播放，免费内容全通，付费章节标锁定。",
+      "version": "0.2.3",
+      "type": "import",
+      "category": "env",
+      "size": 6219107,
+      "url": "packages/番茄阅读听书-0.2.3.zip",
+      "icon": "icons/duoju.png",
+      "tags": [
+        "网络",
+        "服务"
+      ],
+      "changelog": "v0.2.3：首版上架（番茄阅读听书二进制插件，免登录，默认端口 2611）。",
+      "md5": "f739207e9cdb1a28953125930b61543b",
       "platforms": [
         "android"
       ]
