@@ -149,8 +149,11 @@ def _check_hongguo(root, rows):
         with open(path, "rb") as package:
             for chunk in iter(lambda: package.read(1048576), b""):
                 digest.update(chunk)
-        if digest.hexdigest() != str(row.get("md5", "")).lower():
-            raise ValueError("红果短剧文件 MD5 与索引不一致，停止推送")
+        actual_md5 = digest.hexdigest()
+        indexed_md5 = str(row.get("md5", "")).lower()
+        if actual_md5 != indexed_md5:
+            raise ValueError("红果短剧文件 MD5 与索引不一致，停止推送: %s 实际 %s(%s B) ≠ 索引 %s"
+                             % (rel, actual_md5, os.path.getsize(path), indexed_md5 or "<空>"))
         import zipfile
         with zipfile.ZipFile(path) as package:
             if package.testzip():
@@ -209,11 +212,27 @@ def main():
 
         nfile = 0
         safe = label.replace("/", "_")
-        for rel, full in walk_files(src):
-            if rel == "market.json" or rel in owned_apks:
+        # 先把「源路径 → 落库路径」排好序再去重，避免同一目标路径被仓内两个文件
+        # 以不确定的顺序互相覆盖（实例：JMW 仓同时有 packages/hgdj.zip 和旧名
+        # packages/红果短剧-插件.zip，两者都映射到 packages/红果短剧-插件.zip，
+        # 旧文件后写会把新包盖成旧字节，随后 _check_hongguo 报 MD5 不一致停推）。
+        entries = []
+        for src_rel, full in walk_files(src):
+            if src_rel == "market.json" or src_rel in owned_apks:
                 continue
-            if repo == "yydfys/dsplayer-plugin-jmw" and rel == "packages/hgdj.zip":
-                rel = "packages/红果短剧-插件.zip"
+            target = src_rel
+            if repo == "yydfys/dsplayer-plugin-jmw" and src_rel == "packages/hgdj.zip":
+                target = "packages/红果短剧-插件.zip"
+            entries.append((target, src_rel, full))
+        entries.sort(key=lambda e: (e[0], e[1]))
+        seen_targets = {}
+        for target, src_rel, full in entries:
+            if target in seen_targets:
+                log("  ⚠️ %s：跳过重复映射 %s → %s（已由 %s 占用）"
+                    % (label, src_rel, target, seen_targets[target]))
+                continue
+            seen_targets[target] = src_rel
+            rel = target
             dest = os.path.join(union, rel)
             if not os.path.exists(dest):
                 os.makedirs(os.path.dirname(dest) or union, exist_ok=True)
