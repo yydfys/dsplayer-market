@@ -2,7 +2,7 @@
   "name": "DsPlayer 综合插件市场",
   "desc": "dsplayer 插件市场（上游两条线合并镜像 · 只增不删 · 上游删包也能装）",
   "logo": "icons/market.png",
-  "updatedAt": "2026-12-18T22:09:26+08:00",
+  "updatedAt": "2026-12-19T09:40:58Z",
   "plugins": [
     {
       "id": "musick-api",
@@ -2481,6 +2481,50 @@
       ],
       "delisted": true,
       "delistedNote": "回滚备用档：原 1.1.1 armeabi-v7a 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 ijk-arm32 1.1.2；仅供新版异常时临时回退，去掉 delisted 标记即可恢复上架。"
+    },
+    {
+      "id": "圣女果",
+      "name": "圣女果",
+      "author": "jmwpower",
+      "desc": "DS 二进制插件：抖音+红果短剧+番茄阅读听书合并后端，免登录。默认端口 2579，将web://http://127.0.0.1:2579/设置为WEB源即可",
+      "version": "0.1.35",
+      "type": "import",
+      "category": "env",
+      "size": 3940207,
+      "url": "packages/圣女果-0.1.35.zip",
+      "icon": "icons/duoju.png",
+      "tags": [
+        "网络",
+        "服务"
+      ],
+      "changelog": "v0.1.35：首次上架综合仓。抖音+红果短剧+番茄阅读听书合并后端，免登录，默认端口 2579。",
+      "md5": "fae94b0f3b2c0939804303e7b6c7971e",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "万源归一",
+      "name": "万源归一",
+      "author": "jmwpower",
+      "desc": "把 Legado 书源/漫画源/订阅源与影视 py/js/json/xml 源统一成一套 T4 + CMS 接口，跑在本机 7788 端口。小说带 [书]、漫画带 [画]、影视带 [影视] 后缀，壳子按标签归类。管理台 http://127.0.0.1:7788 ，配置地址 /json/all.json（drpy-node 同结构，单源可直接贴 /api/源名），另有 /api.php/provide/vod CMS 兼容、/diag 诊断、/health-report 体检。启动需 nodejs 运行时插件。",
+      "version": "0.17.0",
+      "type": "server",
+      "category": "app",
+      "subCategory": "app",
+      "size": 4634139,
+      "url": "packages/万源归一-0.17.0.zip",
+      "icon": "icons/duoju.png",
+      "tags": [
+        "服务",
+        "应用"
+      ],
+      "changelog": "v0.17.0：首次上架综合仓。Legado/TVBox/苹果CMS/猫源/IPTV 统一成 T4 与 CMS 接口（端口 7788），带管理台、源仓库、AI 造源、直播测速；启动需 nodejs 运行时插件。",
+      "md5": "438c268205c75a11c4262e13d767e7fd",
+      "platforms": [
+        "android",
+        "win32"
+      ]
     }
   ]
 }
