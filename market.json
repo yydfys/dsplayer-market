@@ -2,7 +2,7 @@
   "name": "DsPlayer 综合插件市场",
   "desc": "dsplayer 插件市场（上游两条线合并镜像 · 只增不删 · 上游删包也能装）",
   "logo": "icons/market.png",
-  "updatedAt": "2026-12-24T23:10:00+08:00",
+  "updatedAt": "2026-12-24T22:33:32Z",
   "plugins": [
     {
       "id": "musick-api",
@@ -2738,6 +2738,31 @@
       "category": "env",
       "delisted": true,
       "delistedNote": "回滚备用：保留原包路径和内容，不展示、不参与更新检查。正常请使用 mediaProxy 条目。"
+    },
+    {
+      "id": "MusicK",
+      "name": "MusicK 纯音乐",
+      "author": "JmwPower",
+      "desc": "DS 二进制插件：MusicK 纯音乐，进入即音乐界面。七源（酷我/酷狗/QQ/网易云/咪咕/汽水/哔哩哔哩）推荐/榜单/歌单/频道/歌手/MV/搜索/评论/专辑，免登录；播放队列拖拽、歌词、收藏与自建歌单、洛雪音源脚本导入，本地音乐多文件夹扫描分组、歌曲下载断点续传、睡眠定时/均衡器/倍速，推壳播放歌词随集。默认端口 2591，将web://http://127.0.0.1:2591/设置为WEB源即可",
+      "version": "0.3.49",
+      "type": "import",
+      "category": "app",
+      "subCategory": "resource",
+      "url": "packages/MusicK-v0.3.49.zip",
+      "size": 5295426,
+      "md5": "c2292dbd3d1f639ca36585333ca3de2d",
+      "changelog": "v0.3.49：MusicK 纯音乐二进制插件上架（七源聚合 / 搜索 / 歌单 / 歌词 / 本地音乐；默认端口 2591）。",
+      "tags": [
+        "插件",
+        "音乐"
+      ],
+      "icon": "icons/musick-plugin.png",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "arm64-v8a"
+      ]
     }
   ]
 }
