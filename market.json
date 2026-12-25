@@ -2,7 +2,7 @@
   "name": "DsPlayer 综合插件市场",
   "desc": "dsplayer 插件市场（上游两条线合并镜像 · 只增不删 · 上游删包也能装）",
   "logo": "icons/market.png",
-  "updatedAt": "2026-12-25T18:30:00+08:00",
+  "updatedAt": "2026-12-25T23:08:00Z",
   "plugins": [
     {
       "id": "musick-api",
@@ -846,25 +846,25 @@
       "name": "DsPlayer 本体",
       "author": "DsPlayer",
       "desc": "影视聚合壳本体（Android）。插件式架构：播放器内核、爬虫引擎、源全部以插件形态安装。本条目永远只指向最新版（Android 禁止降级覆盖安装，低版本须先卸载再装）；历史版本保留在 NAS 共用目录，可自行下载后手动安装。",
-      "version": "1.4.0",
+      "version": "1.4.2",
       "type": "apk",
       "category": "app",
       "pkg": "com.dsplayer.ds_player",
-      "size": 26592862,
-      "url": "apk/DsPlayer-1.4.0-b141-arm64.apk",
+      "size": 26661501,
+      "url": "apk/DsPlayer-1.4.2-b143-arm64.apk",
       "icon": "icons/dsplayer.png",
       "tags": [
         "本体",
         "应用"
       ],
-      "md5": "7dde36e9f2f8d5ea9b872f9578739e43",
+      "md5": "7a51d7fd8df51c2b94dc429ba6355c2d",
       "abis": [
         "arm64-v8a"
       ],
       "platforms": [
         "android"
       ],
-      "changelog": "自动上架：DsPlayer 本体 1.4.0（2026-12-24 18:15）。"
+      "changelog": "自动上架：DsPlayer 本体 1.4.2（2026-12-26 07:07）。"
     },
     {
       "id": "dsplayer-arm32",
@@ -2616,11 +2616,11 @@
       "platforms": [
         "ios"
       ],
-      "version": "1.4.0",
-      "size": 110035304,
-      "md5": "c96669c6bffdccc7ebfe704aeb0e4582",
-      "url": "https://github.com/yydfys/dsplayer-market/releases/download/dsplayer-ios-1.4.0/DsPlayer-1.4.0-ios.ipa",
-      "changelog": "自动上架：DsPlayer 本体（iOS） 1.4.0（2026-12-24 18:15）。"
+      "version": "1.4.2",
+      "size": 110098428,
+      "md5": "db9a5e9106d4174d2e76ab873c14ae4b",
+      "url": "https://github.com/yydfys/dsplayer-market/releases/download/dsplayer-ios-1.4.2/DsPlayer-1.4.2-ios.ipa",
+      "changelog": "自动上架：DsPlayer 本体（iOS） 1.4.2（2026-12-26 07:07）。"
     },
     {
       "id": "mediaProxy-legacy",
