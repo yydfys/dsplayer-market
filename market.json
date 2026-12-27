@@ -2,7 +2,7 @@
   "name": "DsPlayer 综合插件市场",
   "desc": "dsplayer 插件市场（上游两条线合并镜像 · 只增不删 · 上游删包也能装）",
   "logo": "icons/market.png",
-  "updatedAt": "2026-12-25T23:08:00Z",
+  "updatedAt": "2026-12-27T05:46:23Z",
   "plugins": [
     {
       "id": "musick-api",
@@ -2616,11 +2616,11 @@
       "platforms": [
         "ios"
       ],
-      "version": "1.4.2",
-      "size": 110098428,
-      "md5": "db9a5e9106d4174d2e76ab873c14ae4b",
-      "url": "https://github.com/yydfys/dsplayer-market/releases/download/dsplayer-ios-1.4.2/DsPlayer-1.4.2-ios.ipa",
-      "changelog": "自动上架：DsPlayer 本体（iOS） 1.4.2（2026-12-26 07:07）。"
+      "version": "1.4.3",
+      "size": 110189322,
+      "md5": "892a5ecb6cdff7e7b87018708eb42beb",
+      "url": "https://github.com/yydfys/dsplayer-market/releases/download/dsplayer-ios-1.4.3/DsPlayer-1.4.3-ios.ipa",
+      "changelog": "自动上架：DsPlayer 本体（iOS） 1.4.3（2026-12-27 13:46）。"
     },
     {
       "id": "mediaProxy-legacy",
